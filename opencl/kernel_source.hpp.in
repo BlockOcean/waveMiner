@@ -1,0 +1,4 @@
+#pragma once
+namespace OpenCL {
+inline constexpr const char* kernelSource = R"KERNELS(@WAVEMINER_OPENCL_KERNEL@)KERNELS";
+}

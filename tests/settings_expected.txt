@@ -1,0 +1,676 @@
+== defaults
+mode = Benchmark
+proxy = 
+payoutAddress = 
+rules = 
+difficultyOffset = 0
+restartDifficultyFactor = 1.03
+devFee = 5
+openCL = true
+openCLDevices = (unset)
+openCLDeviceSet = false
+openCLPlatform = 0
+openCLDevice = 0
+openCLAllowCpuForTesting = false
+openCLDataErrorRecovery = true
+openCLGPURestartLimit = 3
+openCLProgramCache = opencl-cache (absolute)
+openCLProgramBuildAhead = true
+gpus = 0
+threads = 0
+cpuFermat = Auto
+cpuSieveISA = Auto
+primeTableLimit = 0
+sieveBits = 0
+sieveIterations = 0
+sieveWorkers = 0
+pattern = 0, 2, 4, 2, 4, 6, 2
+primorialOffsets = 
+refreshInterval = 30
+statsAverageInterval = 120
+apiPort = 0
+apiPassword = 
+apiNetworks = 
+rawOutput = false
+asciiBorders = false
+logDebug = true
+difficulty = 1024
+benchmarkBlockInterval = 150
+benchmarkTimeLimit = 960
+benchmarkPrimeCountLimit = 10000000
+benchmarkNetworkOffsets = false
+tupleLengthMin = 0
+tuplesFile = Tuples.txt
+keepRunning = false
+filePrimeTableLimit = 0
+server 1 = 127.0.0.1:28332, verify true, pin '', login '' '' ''
+== no file, no settings (waveMiner stops)
+pattern = 
+== no file, command line
+mode = Pool
+pattern = 
+server 1 = pool.example.org:5000, verify true, pin '', login '' 'a = b' ''
+== the command line comes after the file
+mode = Pool
+threads = 8
+pattern = 
+difficulty = 1200
+== lines
+threads = 4
+sieveBits = 25
+tuplesFile = my tuples.txt # here
+> The setting ' # Threads' is unknown, and the miner ignores it. Check the spelling in examples/reference.conf.
+> The setting '  Threads' is unknown, and the miner ignores it. Check the spelling in examples/reference.conf.
+> The line 'Threads' has no '=', and the miner ignores it. Enter each setting as Key = Value.
+> The line 'Threads: 8' has no '=', and the miner ignores it. Enter each setting as Key = Value.
+> The setting 'THREADS' is unknown, and the miner ignores it. Check the spelling in examples/reference.conf.
+> The setting '' is unknown, and the miner ignores it. Check the spelling in examples/reference.conf.
+> The line '   ' has no '=', and the miner ignores it. Enter each setting as Key = Value.
+== an old name
+per GPU: OpenCLBigPrimeStart = 536870912
+> The setting 'OpenCLSieveDeepPrimeLimit' has a new name: 'OpenCLBigPrimeStart'. The old name also works.
+== per GPU
+openCLDevices = 0, 03:00.0
+per GPU: GPUFan = Auto
+per GPU: GPUPowerLimit = -10
+per GPU: OpenCLBatchSize = 65536 , 32768
+per GPU: PrimeTableLimit = 7
+== one device
+openCLDeviceSet = true
+openCLPlatform = 1
+openCLDevice = 2
+== CPU
+openCL = false
+cpuFermat = 1
+cpuSieveISA = 2
+primeTableLimit = 16777216
+per GPU: PrimeTableLimit = 16777216
+== CPU, a wrong table limit
+openCL = false
+per GPU: PrimeTableLimit = Auto
+== several pools
+mode = Pool
+pattern = 
+server 1 = one.example.org:1111, verify true, pin '', login 'first' 'x' ''
+server 2 = stratum+ssl://two.example.org:2222, verify true, pin '', login 'first' 'x' ''
+server 3 = stratum+ssl://three.example.org:3333, verify true, pin 'sha256//abc=', login 'third' '' ''
+server 4 = [::1]:4444, verify false, pin '', login 'third' '' ''
+server 5 = http://node.example.org:28332, verify true, pin '', login '' '' '/home/user/.cookie'
+== the developer's pool first
+mode = Pool
+devFee = 0
+pattern = 
+server 1 = stratum+ssl://stratum.blockocean.com:28336, verify true, pin '', login 'u' '' ''
+server 2 = one.example.org:1, verify true, pin '', login 'u' '' ''
+== the developer's pool as the backup
+mode = Pool
+pattern = 
+server 1 = one.example.org:1, verify true, pin '', login 'u' '' ''
+server 2 = stratum+ssl://stratum.blockocean.com:28336, verify true, pin '', login 'u' '' ''
+== Windows line ends
+mode = Pool
+pattern = 
+server 1 = stratum+ssl://pool.example.org:5001, verify true, pin '', login 'u' 'p q ' ''
+== a pool after a node
+mode = Pool
+pattern = 
+server 1 = http://127.0.0.1:28332, verify true, pin '', login 'node' '' ''
+server 2 = http://three.example.org:28332, verify true, pin '', login 'node' '' ''
+> The miner ignores the pool one.example.org:1 because it comes after a node. List all pools before the nodes (http://).
+> The miner ignores the pool two.example.org:28332 because it comes after a node. List all pools before the nodes (http://).
+== API
+apiPort = 2001
+apiPassword = open = sesame
+apiNetworks = 192.168.1.0/24, 10.0.5.0/24
+== several nodes
+mode = Solo
+payoutAddress = ric1p
+rules = segwit, mweb
+pattern = 
+server 1 = one.example.org:1, verify true, pin '', login 'u' 'p' ''
+server 2 = two.example.org:2, verify true, pin '', login 'u' 'p' ''
+> Riecoin nodes do not support TLS. In Solo mode, the miner connects to two.example.org without TLS.
+== wrong hosts
+mode = Pool
+pattern = 
+server 2 = 127.0.0.1:28332, verify true, pin '', login '' '' ''
+server 3 = 127.0.0.1:28332, verify true, pin '', login '' '' ''
+server 4 = 127.0.0.1:28332, verify true, pin '', login '' '' ''
+server 5 = 127.0.0.1:28332, verify true, pin '', login '' '' ''
+server 6 = five.example.org:5, verify true, pin '', login '' '' ''
+server 7 = six.example.org:28332, verify true, pin '', login '' '' ''
+> 'https://one.example.org' is not a valid value for Host. Specify a name or an address. For a pool, you can add the prefix stratum+tcp://, stratum+ssl:// or stratum+tls://. For a node, you can add the prefix http://.
+> '' is not a valid value for Host. Specify a name or an address. For a pool, you can add the prefix stratum+tcp://, stratum+ssl:// or stratum+tls://. For a node, you can add the prefix http://.
+> 'two example' is not a valid value for Host. Specify a name or an address. For a pool, you can add the prefix stratum+tcp://, stratum+ssl:// or stratum+tls://. For a node, you can add the prefix http://.
+> 'three.example.org:99999' is not a valid value for Host. Specify a name or an address. For a pool, you can add the prefix stratum+tcp://, stratum+ssl:// or stratum+tls://. For a node, you can add the prefix http://.
+> 'four.example.org:x' is not a valid value for Host. Specify a name or an address. For a pool, you can add the prefix stratum+tcp://, stratum+ssl:// or stratum+tls://. For a node, you can add the prefix http://.
+== a wrong pin
+mode = Pool
+pattern = 
+server 1 = stratum+ssl://one.example.org:1, verify true, pin '', login '' '' ''
+> The TLSPin 'abc=' is invalid, and the miner ignores it. A TLSPin starts with sha256//. The miner displays it when it refuses the certificate of a pool.
+== Benchmark's pattern
+pattern = 0, 2, 4
+== Solo has no pattern of its own
+mode = Solo
+pattern = 
+== wrong then right, right then wrong
+mode = Search
+benchmarkTimeLimit = 5
+> 'Pol' is not a valid value for Mode. The possible values are Solo, Pool, Benchmark and Search.
+== Port =
+== Port =x
+== Port =-1
+> '-1' is not a valid value for Port. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== Port =12x
+server 1 = 127.0.0.1:12, verify true, pin '', login '' '' ''
+== Port =+7
+server 1 = 127.0.0.1:7, verify true, pin '', login '' '' ''
+== Port =2.9
+server 1 = 127.0.0.1:2, verify true, pin '', login '' '' ''
+== Port =70000
+> '70000' is not a valid value for Port. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== Port =3000000000
+> '3000000000' is not a valid value for Port. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== Port =5000000000
+> '5000000000' is not a valid value for Port. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== Port =99999999999999999999
+> '99999999999999999999' is not a valid value for Port. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== Threads =
+== Threads =x
+== Threads =-1
+> '-1' is not a valid value for Threads. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== Threads =12x
+threads = 12
+== Threads =+7
+threads = 7
+== Threads =2.9
+threads = 2
+== Threads =70000
+> '70000' is not a valid value for Threads. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== Threads =3000000000
+> '3000000000' is not a valid value for Threads. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== Threads =5000000000
+> '5000000000' is not a valid value for Threads. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== Threads =99999999999999999999
+> '99999999999999999999' is not a valid value for Threads. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLPlatform =
+openCLDeviceSet = true
+== OpenCLPlatform =x
+openCLDeviceSet = true
+== OpenCLPlatform =-1
+openCLDeviceSet = true
+> '-1' is not a valid value for OpenCLPlatform. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLPlatform =12x
+openCLDeviceSet = true
+openCLPlatform = 12
+== OpenCLPlatform =+7
+openCLDeviceSet = true
+openCLPlatform = 7
+== OpenCLPlatform =2.9
+openCLDeviceSet = true
+openCLPlatform = 2
+== OpenCLPlatform =70000
+openCLDeviceSet = true
+> '70000' is not a valid value for OpenCLPlatform. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLPlatform =3000000000
+openCLDeviceSet = true
+> '3000000000' is not a valid value for OpenCLPlatform. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLPlatform =5000000000
+openCLDeviceSet = true
+> '5000000000' is not a valid value for OpenCLPlatform. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLPlatform =99999999999999999999
+openCLDeviceSet = true
+> '99999999999999999999' is not a valid value for OpenCLPlatform. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLDevice =
+openCLDeviceSet = true
+== OpenCLDevice =x
+openCLDeviceSet = true
+== OpenCLDevice =-1
+openCLDeviceSet = true
+> '-1' is not a valid value for OpenCLDevice. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLDevice =12x
+openCLDeviceSet = true
+openCLDevice = 12
+== OpenCLDevice =+7
+openCLDeviceSet = true
+openCLDevice = 7
+== OpenCLDevice =2.9
+openCLDeviceSet = true
+openCLDevice = 2
+== OpenCLDevice =70000
+openCLDeviceSet = true
+> '70000' is not a valid value for OpenCLDevice. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLDevice =3000000000
+openCLDeviceSet = true
+> '3000000000' is not a valid value for OpenCLDevice. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLDevice =5000000000
+openCLDeviceSet = true
+> '5000000000' is not a valid value for OpenCLDevice. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLDevice =99999999999999999999
+openCLDeviceSet = true
+> '99999999999999999999' is not a valid value for OpenCLDevice. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== OpenCLGPURestartLimit =
+== OpenCLGPURestartLimit =x
+== OpenCLGPURestartLimit =-1
+> '-1' is not a valid value for OpenCLGPURestartLimit. The miner uses the default value. To change it, specify a number from 0 to 4294967295.
+== OpenCLGPURestartLimit =12x
+openCLGPURestartLimit = 12
+== OpenCLGPURestartLimit =+7
+openCLGPURestartLimit = 7
+== OpenCLGPURestartLimit =2.9
+openCLGPURestartLimit = 2
+== OpenCLGPURestartLimit =70000
+openCLGPURestartLimit = 70000
+== OpenCLGPURestartLimit =3000000000
+openCLGPURestartLimit = 3000000000
+== OpenCLGPURestartLimit =5000000000
+> '5000000000' is not a valid value for OpenCLGPURestartLimit. The miner uses the default value. To change it, specify a number from 0 to 4294967295.
+== OpenCLGPURestartLimit =99999999999999999999
+> '99999999999999999999' is not a valid value for OpenCLGPURestartLimit. The miner uses the default value. To change it, specify a number from 0 to 4294967295.
+== GeneratePrimeTableFileUpTo =
+== GeneratePrimeTableFileUpTo =x
+== GeneratePrimeTableFileUpTo =-1
+> '-1' is not a valid value for GeneratePrimeTableFileUpTo. The miner uses the default value. To change it, specify a number from 0 to 9223372036854775807.
+== GeneratePrimeTableFileUpTo =12x
+filePrimeTableLimit = 12
+== GeneratePrimeTableFileUpTo =+7
+filePrimeTableLimit = 7
+== GeneratePrimeTableFileUpTo =2.9
+filePrimeTableLimit = 2
+== GeneratePrimeTableFileUpTo =70000
+filePrimeTableLimit = 70000
+== GeneratePrimeTableFileUpTo =3000000000
+filePrimeTableLimit = 3000000000
+== GeneratePrimeTableFileUpTo =5000000000
+filePrimeTableLimit = 5000000000
+== GeneratePrimeTableFileUpTo =99999999999999999999
+> '99999999999999999999' is not a valid value for GeneratePrimeTableFileUpTo. The miner uses the default value. To change it, specify a number from 0 to 9223372036854775807.
+== SieveWorkers =
+== SieveWorkers =x
+== SieveWorkers =-1
+> '-1' is not a valid value for SieveWorkers. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== SieveWorkers =12x
+sieveWorkers = 12
+== SieveWorkers =+7
+sieveWorkers = 7
+== SieveWorkers =2.9
+sieveWorkers = 2
+== SieveWorkers =70000
+> '70000' is not a valid value for SieveWorkers. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== SieveWorkers =3000000000
+> '3000000000' is not a valid value for SieveWorkers. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== SieveWorkers =5000000000
+> '5000000000' is not a valid value for SieveWorkers. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== SieveWorkers =99999999999999999999
+> '99999999999999999999' is not a valid value for SieveWorkers. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== SieveBits =
+== SieveBits =x
+== SieveBits =-1
+> '-1' is not a valid value for SieveBits. The miner uses the default value. To change it, specify a number from 0 to 2147483647.
+== SieveBits =12x
+sieveBits = 12
+== SieveBits =+7
+sieveBits = 7
+== SieveBits =2.9
+sieveBits = 2
+== SieveBits =70000
+sieveBits = 70000
+== SieveBits =3000000000
+> '3000000000' is not a valid value for SieveBits. The miner uses the default value. To change it, specify a number from 0 to 2147483647.
+== SieveBits =5000000000
+> '5000000000' is not a valid value for SieveBits. The miner uses the default value. To change it, specify a number from 0 to 2147483647.
+== SieveBits =99999999999999999999
+> '99999999999999999999' is not a valid value for SieveBits. The miner uses the default value. To change it, specify a number from 0 to 2147483647.
+== SieveIterations =
+== SieveIterations =x
+== SieveIterations =-1
+> '-1' is not a valid value for SieveIterations. The miner uses the default value. To change it, specify a number from 0 to 2147483647.
+== SieveIterations =12x
+sieveIterations = 12
+== SieveIterations =+7
+sieveIterations = 7
+== SieveIterations =2.9
+sieveIterations = 2
+== SieveIterations =70000
+sieveIterations = 70000
+== SieveIterations =3000000000
+> '3000000000' is not a valid value for SieveIterations. The miner uses the default value. To change it, specify a number from 0 to 2147483647.
+== SieveIterations =5000000000
+> '5000000000' is not a valid value for SieveIterations. The miner uses the default value. To change it, specify a number from 0 to 2147483647.
+== SieveIterations =99999999999999999999
+> '99999999999999999999' is not a valid value for SieveIterations. The miner uses the default value. To change it, specify a number from 0 to 2147483647.
+== DifficultyOffset =
+== DifficultyOffset =x
+== DifficultyOffset =-1
+> '-1' is not a valid value for DifficultyOffset. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== DifficultyOffset =12x
+difficultyOffset = 12
+== DifficultyOffset =+7
+difficultyOffset = 7
+== DifficultyOffset =2.9
+difficultyOffset = 2
+== DifficultyOffset =70000
+> '70000' is not a valid value for DifficultyOffset. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== DifficultyOffset =3000000000
+> '3000000000' is not a valid value for DifficultyOffset. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== DifficultyOffset =5000000000
+> '5000000000' is not a valid value for DifficultyOffset. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== DifficultyOffset =99999999999999999999
+> '99999999999999999999' is not a valid value for DifficultyOffset. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== TupleLengthMin =
+== TupleLengthMin =x
+== TupleLengthMin =-1
+> '-1' is not a valid value for TupleLengthMin. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== TupleLengthMin =12x
+tupleLengthMin = 12
+== TupleLengthMin =+7
+tupleLengthMin = 7
+== TupleLengthMin =2.9
+tupleLengthMin = 2
+== TupleLengthMin =70000
+> '70000' is not a valid value for TupleLengthMin. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== TupleLengthMin =3000000000
+> '3000000000' is not a valid value for TupleLengthMin. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== TupleLengthMin =5000000000
+> '5000000000' is not a valid value for TupleLengthMin. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== TupleLengthMin =99999999999999999999
+> '99999999999999999999' is not a valid value for TupleLengthMin. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== BenchmarkPrimeCountLimit =
+benchmarkPrimeCountLimit = 1000000
+== BenchmarkPrimeCountLimit =x
+benchmarkPrimeCountLimit = 1000000
+== BenchmarkPrimeCountLimit =-1
+benchmarkPrimeCountLimit = 1000000
+> '-1' is not a valid value for BenchmarkPrimeCountLimit. The miner uses the default value. To change it, specify a number from 0 to 9223372036854775807.
+== BenchmarkPrimeCountLimit =12x
+benchmarkPrimeCountLimit = 12
+== BenchmarkPrimeCountLimit =+7
+benchmarkPrimeCountLimit = 7
+== BenchmarkPrimeCountLimit =2.9
+benchmarkPrimeCountLimit = 2
+== BenchmarkPrimeCountLimit =70000
+benchmarkPrimeCountLimit = 70000
+== BenchmarkPrimeCountLimit =3000000000
+benchmarkPrimeCountLimit = 3000000000
+== BenchmarkPrimeCountLimit =5000000000
+benchmarkPrimeCountLimit = 5000000000
+== BenchmarkPrimeCountLimit =99999999999999999999
+benchmarkPrimeCountLimit = 1000000
+> '99999999999999999999' is not a valid value for BenchmarkPrimeCountLimit. The miner uses the default value. To change it, specify a number from 0 to 9223372036854775807.
+== APIPort =
+== APIPort =x
+== APIPort =-1
+> '-1' is not a valid value for APIPort. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== APIPort =12x
+apiPort = 12
+== APIPort =+7
+apiPort = 7
+== APIPort =2.9
+apiPort = 2
+== APIPort =70000
+> '70000' is not a valid value for APIPort. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== APIPort =3000000000
+> '3000000000' is not a valid value for APIPort. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== APIPort =5000000000
+> '5000000000' is not a valid value for APIPort. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== APIPort =99999999999999999999
+> '99999999999999999999' is not a valid value for APIPort. The miner uses the default value. To change it, specify a number from 0 to 65535.
+== RestartDifficultyFactor =
+== RestartDifficultyFactor =x
+== RestartDifficultyFactor =-1
+restartDifficultyFactor = 1
+== RestartDifficultyFactor =0
+restartDifficultyFactor = 1
+== RestartDifficultyFactor =1.5x
+restartDifficultyFactor = 1.5
+== RestartDifficultyFactor =.5
+restartDifficultyFactor = 1
+== RestartDifficultyFactor =1e3
+restartDifficultyFactor = 1000
+== RestartDifficultyFactor =1e10
+restartDifficultyFactor = 10000000000
+== RestartDifficultyFactor =1e999
+== RestartDifficultyFactor =nan
+restartDifficultyFactor = nan
+== RefreshInterval =
+== RefreshInterval =x
+== RefreshInterval =-1
+refreshInterval = -1
+== RefreshInterval =0
+refreshInterval = 0
+== RefreshInterval =1.5x
+refreshInterval = 1.5
+== RefreshInterval =.5
+refreshInterval = 0.5
+== RefreshInterval =1e3
+refreshInterval = 1000
+== RefreshInterval =1e10
+refreshInterval = 10000000000
+== RefreshInterval =1e999
+== RefreshInterval =nan
+refreshInterval = nan
+== StatsAverageInterval =
+== StatsAverageInterval =x
+== StatsAverageInterval =-1
+statsAverageInterval = -1
+== StatsAverageInterval =0
+statsAverageInterval = 0
+== StatsAverageInterval =1.5x
+statsAverageInterval = 1.5
+== StatsAverageInterval =.5
+statsAverageInterval = 0.5
+== StatsAverageInterval =1e3
+statsAverageInterval = 1000
+== StatsAverageInterval =1e10
+statsAverageInterval = 10000000000
+== StatsAverageInterval =1e999
+== StatsAverageInterval =nan
+statsAverageInterval = nan
+== Difficulty =
+== Difficulty =x
+== Difficulty =-1
+difficulty = 128
+== Difficulty =0
+difficulty = 128
+== Difficulty =1.5x
+difficulty = 128
+== Difficulty =.5
+difficulty = 128
+== Difficulty =1e3
+difficulty = 1000
+== Difficulty =1e10
+difficulty = 4294967296
+== Difficulty =1e999
+== Difficulty =nan
+difficulty = nan
+== BenchmarkBlockInterval =
+== BenchmarkBlockInterval =x
+== BenchmarkBlockInterval =-1
+benchmarkBlockInterval = -1
+== BenchmarkBlockInterval =0
+benchmarkBlockInterval = 0
+== BenchmarkBlockInterval =1.5x
+benchmarkBlockInterval = 1.5
+== BenchmarkBlockInterval =.5
+benchmarkBlockInterval = 0.5
+== BenchmarkBlockInterval =1e3
+benchmarkBlockInterval = 1000
+== BenchmarkBlockInterval =1e10
+benchmarkBlockInterval = 10000000000
+== BenchmarkBlockInterval =1e999
+== BenchmarkBlockInterval =nan
+benchmarkBlockInterval = nan
+== BenchmarkTimeLimit =
+benchmarkTimeLimit = 86400
+== BenchmarkTimeLimit =x
+benchmarkTimeLimit = 86400
+== BenchmarkTimeLimit =-1
+benchmarkTimeLimit = -1
+== BenchmarkTimeLimit =0
+benchmarkTimeLimit = 0
+== BenchmarkTimeLimit =1.5x
+benchmarkTimeLimit = 1.5
+== BenchmarkTimeLimit =.5
+benchmarkTimeLimit = 0.5
+== BenchmarkTimeLimit =1e3
+benchmarkTimeLimit = 1000
+== BenchmarkTimeLimit =1e10
+benchmarkTimeLimit = 10000000000
+== BenchmarkTimeLimit =1e999
+benchmarkTimeLimit = 86400
+== BenchmarkTimeLimit =nan
+benchmarkTimeLimit = nan
+== TLSVerify =
+== TLSVerify =Yes
+== TLSVerify =No
+server 1 = 127.0.0.1:28332, verify false, pin '', login '' '' ''
+== TLSVerify =yes
+== TLSVerify =no
+== TLSVerify =Yes 
+== OpenCLDataErrorRecovery =
+== OpenCLDataErrorRecovery =Yes
+== OpenCLDataErrorRecovery =No
+openCLDataErrorRecovery = false
+== OpenCLDataErrorRecovery =yes
+== OpenCLDataErrorRecovery =no
+== OpenCLDataErrorRecovery =Yes 
+== OpenCLProgramCache =
+== OpenCLProgramCache =Yes
+== OpenCLProgramCache =No
+openCLProgramCache = 
+== OpenCLProgramCache =yes
+== OpenCLProgramCache =no
+== OpenCLProgramCache =Yes 
+== OpenCLProgramBuildAhead =
+== OpenCLProgramBuildAhead =Yes
+== OpenCLProgramBuildAhead =No
+openCLProgramBuildAhead = false
+== OpenCLProgramBuildAhead =yes
+== OpenCLProgramBuildAhead =no
+== OpenCLProgramBuildAhead =Yes 
+== BenchmarkNetworkOffsets =
+== BenchmarkNetworkOffsets =Yes
+benchmarkNetworkOffsets = true
+== BenchmarkNetworkOffsets =No
+== BenchmarkNetworkOffsets =yes
+== BenchmarkNetworkOffsets =no
+== BenchmarkNetworkOffsets =Yes 
+== RawOutput =
+== RawOutput =Yes
+rawOutput = true
+== RawOutput =No
+== RawOutput =yes
+== RawOutput =no
+== RawOutput =Yes 
+== AsciiBorders =
+== AsciiBorders =Yes
+asciiBorders = true
+== AsciiBorders =No
+== AsciiBorders =yes
+== AsciiBorders =no
+== AsciiBorders =Yes 
+== LogDebug =
+logDebug = false
+== LogDebug =Yes
+== LogDebug =No
+logDebug = false
+== LogDebug =yes
+logDebug = false
+== LogDebug =no
+logDebug = false
+== LogDebug =Yes 
+logDebug = false
+== KeepRunning =
+== KeepRunning =Yes
+keepRunning = true
+== KeepRunning =No
+== KeepRunning =yes
+== KeepRunning =no
+== KeepRunning =Yes 
+== ConstellationPattern =
+== ConstellationPattern =0,2,4
+pattern = 0, 2, 4
+== ConstellationPattern =0 2 , 4
+pattern = 0, 2, 4
+== ConstellationPattern =0, 2, x, 4
+pattern = 0, 2
+== ConstellationPattern =0, -2
+pattern = 0, 18446744073709551614
+== ConstellationPattern =1, 99999999999999999999, 3
+pattern = 1
+== PrimorialOffsets =
+== PrimorialOffsets =0,2,4
+primorialOffsets = 0, 2, 4
+== PrimorialOffsets =0 2 , 4
+primorialOffsets = 0, 2, 4
+== PrimorialOffsets =0, 2, x, 4
+primorialOffsets = 0, 2
+== PrimorialOffsets =0, -2
+primorialOffsets = 0, 18446744073709551614
+== PrimorialOffsets =1, 99999999999999999999, 3
+primorialOffsets = 1
+== Rules =
+== Rules =a,b
+rules = a, b
+== Rules = a ,, b c 
+rules = a, b, c
+== Mode =
+> '' is not a valid value for Mode. The possible values are Solo, Pool, Benchmark and Search.
+== Mode =Pool
+mode = Pool
+pattern = 
+== Mode =Solo
+mode = Solo
+pattern = 
+== Mode =Search
+mode = Search
+== Mode =Benchmark
+== Mode =pool
+> 'pool' is not a valid value for Mode. The possible values are Solo, Pool, Benchmark and Search.
+== Mode =Pool 
+> 'Pool ' is not a valid value for Mode. The possible values are Solo, Pool, Benchmark and Search.
+== ComputeBackend =
+> '' is not a valid value for ComputeBackend. The possible values are CPU and OpenCL.
+== ComputeBackend =CPU
+openCL = false
+== ComputeBackend =OpenCL
+== ComputeBackend =GPU
+> 'GPU' is not a valid value for ComputeBackend. The possible values are CPU and OpenCL.
+== CPUFermat =
+> '' is not a valid value for CPUFermat. The possible values are Auto, GMP and IFMA.
+== CPUFermat =Auto
+== CPUFermat =GMP
+cpuFermat = 0
+== CPUFermat =IFMA
+cpuFermat = 1
+== CPUFermat =gmp
+> 'gmp' is not a valid value for CPUFermat. The possible values are Auto, GMP and IFMA.
+== CPUSieveISA =
+> '' is not a valid value for CPUSieveISA. The possible values are Auto, SSE2, AVX, AVX2 and AVX512.
+== CPUSieveISA =Auto
+== CPUSieveISA =SSE2
+cpuSieveISA = 0
+== CPUSieveISA =AVX
+cpuSieveISA = 1
+== CPUSieveISA =AVX2
+cpuSieveISA = 2
+== CPUSieveISA =AVX512
+cpuSieveISA = 3
+== CPUSieveISA =SSE
+> 'SSE' is not a valid value for CPUSieveISA. The possible values are Auto, SSE2, AVX, AVX2 and AVX512.
+== DevFee =
+> '' is not a valid value for DevFee. Specify a percentage from 0 to 100 (0 disables the dev fee). The dev fee remains at 5%.
+== DevFee =0
+devFee = 0
+== DevFee =2.5
+devFee = 2.5
+== DevFee =5%
+== DevFee =100
+devFee = 100
+== DevFee =101
+> '101' is not a valid value for DevFee. Specify a percentage from 0 to 100 (0 disables the dev fee). The dev fee remains at 5%.
+== DevFee =-1
+> '-1' is not a valid value for DevFee. Specify a percentage from 0 to 100 (0 disables the dev fee). The dev fee remains at 5%.
+== DevFee =x
+> 'x' is not a valid value for DevFee. Specify a percentage from 0 to 100 (0 disables the dev fee). The dev fee remains at 5%.

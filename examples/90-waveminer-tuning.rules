@@ -1,0 +1,4 @@
+# This file is for GPU tuning on Linux. It allows the members of the group "render" to change the power limit, the fan and
+# the clocks of the AMD GPUs in the PC.
+# Copy this file to /etc/udev/rules.d/ and restart the PC. See "Power, clocks and fans" in README.md.
+ACTION=="add", SUBSYSTEM=="drm", KERNEL=="renderD*", DRIVERS=="amdgpu", RUN+="/bin/sh -c 'cd /sys%p/device && for f in hwmon/hwmon*/power1_cap hwmon/hwmon*/pwm1 hwmon/hwmon*/pwm1_enable pp_od_clk_voltage gpu_od/fan_ctrl/fan_curve gpu_od/fan_ctrl/fan_zero_rpm_enable; do if [ -e $$f ]; then chgrp render $$f; chmod g+w $$f; fi; done'"

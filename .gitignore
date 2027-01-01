@@ -1,0 +1,23 @@
+# Build files
+*.tar.gz
+incs*
+libs*
+*.o
+waveMiner*
+
+# Settings files of the user
+*.conf
+!examples/*.conf
+!tests/*.conf
+
+# Other files
+waveMiner.exe.stackdump
+.*.swp
+*.bin
+debug.log
+Tuples.txt
+/build/
+/dist/
+/.deps/
+__pycache__/
+*.log
