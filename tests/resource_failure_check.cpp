@@ -86,7 +86,7 @@ static cl_int CL_API_CALL releaseMem(cl_mem value) {
 
 static void *faultDlsym(void *library, const char *name);
 #define dlsym faultDlsym
-#include "../OpenCL.cpp" // Its library loader uses the replaced dlsym
+#include "../src/OpenCL.cpp" // Its library loader uses the replaced dlsym
 #undef dlsym
 #include "pipeline_fixture.hpp"
 

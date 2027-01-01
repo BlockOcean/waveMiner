@@ -118,7 +118,7 @@ static cl_int CL_API_CALL launch(cl_command_queue q, cl_kernel k, cl_uint n, con
 
 static void *faultDlsym(void *library, const char *name);
 #define dlsym faultDlsym
-#include "../OpenCL.cpp" // Its library loader calls faultDlsym
+#include "../src/OpenCL.cpp" // Its library loader calls faultDlsym
 #undef dlsym
 #include "pipeline_fixture.hpp"
 #include "Telemetry.hpp"
