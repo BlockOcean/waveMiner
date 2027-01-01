@@ -5,7 +5,7 @@ mine solo with Riecoin Core, or you can mine with a Stratum pool. The miner sele
 settings for each GPU automatically. Thus one miner can use different GPUs at the same time.
 
 [Quick start](#quick-start) · [Pool mining](#pool-mining) · [Solo mining](#solo-mining) · [Dev fee](#dev-fee) ·
-[Multiple GPUs](#multiple-gpus) · [Tuning](#tuning) · [Advanced tuning](#advanced-tuning) ·
+[Multiple GPUs](#multiple-gpus) · [HiveOS](#hiveos) · [Tuning](#tuning) · [Advanced tuning](#advanced-tuning) ·
 [Troubleshooting](#troubleshooting) · [Build from source](#build-from-source) · [List of all settings](examples/reference.conf) ·
 [API reference](API.md)
 
@@ -234,6 +234,44 @@ reduce the sieve depth of a GPU with more memory.
 The startup messages show for each GPU the sieve depth, the memory that it needs and the
 memory that is free. If a number needs more memory than the GPU has free, the miner shows a
 warning.
+
+## HiveOS
+
+You can use waveMiner on HiveOS as a custom miner. HiveOS then shows the speed, the temperature
+and the fan of each GPU, and the accepted and invalid shares. The speed is in candidates per
+second, which HiveOS shows as H/s.
+
+The miner needs a HiveOS image with Ubuntu 20.04 or newer. The images with Ubuntu 18.04
+(HiveOS 0.6-222 and older) cannot run the miner, because their glibc is too old.
+
+To mine with HiveOS, follow these steps:
+
+1. In HiveOS, add a wallet with your Riecoin address.
+2. Create a flight sheet with this wallet.
+3. Select "Configure in miner" as the pool.
+4. Select "Custom" as the miner.
+5. Open the setup of the custom miner. Enter the values from the table below.
+6. Save the flight sheet. Then apply it to your PC.
+
+| Field | Value |
+| --- | --- |
+| Installation URL | `https://github.com/BlockOcean/waveMiner/releases/download/v1.0.0/waveminer-1.0.0.tar.gz` |
+| Miner name | `waveminer` |
+| Wallet and worker template | `%WAL%.%WORKER_NAME%` |
+| Pool URL | For the BlockOcean pool, leave it empty. For a different pool, enter its address, for example `stratum+ssl://pool.example.org:3334`. |
+| Pass | Leave it empty, or enter the password of your pool. On the BlockOcean pool, `hide` removes your address from the public pages of the pool. |
+| Extra config arguments | More settings for the miner, with one `Key = Value` on each line, for example `OpenCLDevices = 0, 1`. |
+
+At each start of the miner, HiveOS writes a new settings file from the flight sheet. Change the
+settings in the flight sheet, not in the file. A setting in "Extra config arguments" replaces the
+same setting from the flight sheet. To add backup pools, enter their addresses after the first pool
+URL, with a space between them.
+
+HiveOS reads the statistics from the API of the miner on port 2001. Only the PC itself can connect
+to this port.
+
+Set the clocks, the power limit and the fans in HiveOS. Do not also use the GPU tuning settings of
+the miner, because they change the same values.
 
 ## CPU mining
 
