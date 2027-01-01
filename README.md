@@ -306,7 +306,8 @@ runs, keep the default.
 | `OpenCLPipelineDepth` | The default is `2` independent queues for each GPU. To use less memory, test `1`. Do not change the batch size at the same time. |
 
 With `Auto`, the big-prime sieve starts at `536870912` on RDNA 4 and at `2147483648` on other
-GPUs. It is disabled if `PrimeTableLimit` is lower. A `PrimeTableLimit` above 2³² requires this sieve.
+GPUs. If `PrimeTableLimit` is lower, the miner disables this sieve. A `PrimeTableLimit` above 2³² requires
+this sieve.
 The largest `PrimeTableLimit` that you can set is `17179869183` (2³⁴ − 1). A larger prime
 table can take more time than it saves, even if it fits in the GPU memory.
 
@@ -405,12 +406,14 @@ A bucket contains the sieve hits for one part of the window. The miner fills the
 each round. It can fill the far buckets for more than one round at a time. `Auto` uses these
 values:
 
-| GPU | `OpenCLSieveFarSplit` | `OpenCLSieveFarRounds` | `OpenCLPRPLocalSize` |
-| --- | ---: | ---: | ---: |
-| RX 9000 (RDNA 4) | 32 | 8 | 32 |
-| RX 5000, 6000, 7000 | 0 | 0 (up to 4 rounds) | 32 |
-| Vega | 0 | 0 (up to 4 rounds) | 64 |
+| GPU | `OpenCLBigPrimeStart` | `OpenCLSieveFarSplit` | `OpenCLSieveFarRounds` | `OpenCLPRPLocalSize` |
+| --- | ---: | ---: | ---: | ---: |
+| RX 9000 (RDNA 4) | 536870912 | 32 | 8 | 32 |
+| RX 5000, 6000, 7000 | 2147483648 | 0 | 0 (up to 4 rounds) | 32 |
+| Vega | 2147483648 | 0 | 0 (up to 4 rounds) | 64 |
 
+- `OpenCLBigPrimeStart`: The big-prime sieve processes the primes above this value. If `PrimeTableLimit`
+  is lower than this value, the miner disables the big-prime sieve.
 - `OpenCLSieveFarRounds`: A higher value uses more memory for the buckets, but the sieve requires
   fewer passes. Compare `4` and `8`. With `1`, the sieve uses all bucket primes in each round.
 - `OpenCLSieveFarSplit` and `OpenCLSieveNearSplit`: The sieve can sort the hits into groups
