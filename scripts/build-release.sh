@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Builds the release packages from the last commit: dist/waveMiner-<version>-windows-x64.zip and
-# dist/waveMiner-<version>-linux-x64.tar.gz. They contain the README, the examples and all licenses, but not the test
-# programs. The script also writes dist/SHA256SUMS.txt.
+# Builds the release packages from the last commit: dist/waveMiner-<version>-windows-x64.zip,
+# dist/waveMiner-<version>-linux-x64.tar.gz and the HiveOS package dist/waveminer-<version>.tar.gz (build-hiveos.sh).
+# The Windows and Linux packages contain the README, the examples and all licenses, but not the test programs. The
+# script also writes dist/SHA256SUMS.txt.
 # It does not need an internet connection. The archives for build-windows.sh and build-linux.sh must be in
 # .deps/downloads.
 set -euo pipefail
@@ -46,4 +47,8 @@ cd "$dist"
 rm -f "waveMiner-$version-windows-x64.zip" "waveMiner-$version-linux-x64.tar.gz"
 cmake -E tar cf "waveMiner-$version-windows-x64.zip" --format=zip "waveMiner-$version-windows-x64"
 tar -czf "waveMiner-$version-linux-x64.tar.gz" --owner=0 --group=0 "waveMiner-$version-linux-x64"
-sha256sum "waveMiner-$version-windows-x64.zip" "waveMiner-$version-linux-x64.tar.gz" | tee SHA256SUMS.txt
+sha256sum "waveMiner-$version-windows-x64.zip" "waveMiner-$version-linux-x64.tar.gz" > SHA256SUMS.txt
+"$root/scripts/build-hiveos.sh" # It checks the Linux package against SHA256SUMS.txt
+hiveos="$(source "$root/hiveos/h-manifest.conf" && echo "$CUSTOM_NAME-$version.tar.gz")"
+sha256sum "$hiveos" >> SHA256SUMS.txt
+cat SHA256SUMS.txt
