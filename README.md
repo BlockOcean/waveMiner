@@ -255,7 +255,7 @@ To mine with HiveOS, follow these steps:
 
 | Field | Value |
 | --- | --- |
-| Installation URL | `https://github.com/BlockOcean/waveMiner/releases/download/v1.0.0/waveminer-1.0.0.tar.gz` |
+| Installation URL | `https://github.com/BlockOcean/waveMiner/releases/download/v1.0.1/waveminer-1.0.1.tar.gz` |
 | Miner name | `waveminer` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` |
 | Pool URL | For the BlockOcean pool, leave it empty. For a different pool, enter its address, for example `stratum+ssl://pool.example.org:3334`. |

@@ -46,9 +46,9 @@ target_link_libraries(waveminer-core PUBLIC waveminer-opencl)
 add_executable(waveMiner src/main.cpp src/Startup.cpp src/Settings.cpp src/GPUs.cpp src/Mining.cpp src/OfflineMining.cpp src/Benchmark.cpp src/Stratum.cpp src/Pools.cpp src/Solo.cpp src/Connection.cpp src/Riecoin.cpp src/DevFee.cpp src/API.cpp src/HTTPServer.cpp src/tools.cpp src/Display.cpp)
 target_include_directories(waveMiner PRIVATE "${JSON_INCLUDE_DIR}")
 target_link_libraries(waveMiner PRIVATE waveminer-core CURL::libcurl)
-# The version of the release. The miner shows it, adds it to the coinbase of solo blocks (/waveMiner1.0.0/) and
-# sends it to the pools (waveMiner/1.0.0).
-set(WAVEMINER_VERSION 1.0.0)
+# The version of the release. The miner shows it, adds it to the coinbase of solo blocks (/waveMiner1.0.1/) and
+# sends it to the pools (waveMiner/1.0.1).
+set(WAVEMINER_VERSION 1.0.1)
 target_compile_definitions(waveMiner PRIVATE versionShort="${WAVEMINER_VERSION}" versionString="waveMiner\ ${WAVEMINER_VERSION}")
 if(WIN32)
     target_compile_definitions(waveMiner PRIVATE CURL_STATICLIB)
