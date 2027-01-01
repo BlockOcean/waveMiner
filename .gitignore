@@ -9,6 +9,7 @@ waveMiner*
 *.conf
 !examples/*.conf
 !tests/*.conf
+!hiveos/*.conf
 
 # Other files
 waveMiner.exe.stackdump
